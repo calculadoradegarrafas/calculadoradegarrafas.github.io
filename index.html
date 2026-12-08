@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenerife Sin Garrafas · ¿Cuánto te cuestan las garrafas?</title>
+<meta name="description" content="Calcula en 20 segundos lo que gastas en garrafas al año y pide un análisis gratis del agua de tu casa en Tenerife.">
+<meta property="og:title" content="¿Cuánto te cuestan las garrafas al año?">
+<meta property="og:description" content="Calculadora gratuita + análisis del agua de tu casa en Tenerife, sin compromiso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2346;--ink:#0b2346;--soft:#4b5d78;--blue:#0077c8;--blue2:#0059b3;--acc:#ffd23f;--mint:#a7f3d0;--line:#dbe7f5;--bg:#f4f8fd;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+header.hero{background:linear-gradient(160deg,#00c2e0 0%,#0077c8 45%,#003b8e 100%);color:#fff;padding:22px 0 90px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;opacity:.95}
+.brand svg{width:16px;height:20px}
+h1{font-size:clamp(32px,8.5vw,46px);line-height:1.06;font-weight:800;margin:26px 0 14px;text-wrap:balance}
+.hero p{font-size:17px;margin:0 auto 22px;max-width:30em;opacity:.95}
+.btn{display:inline-block;background:var(--acc);color:var(--navy);text-decoration:none;font-weight:800;font-size:18px;border-radius:999px;padding:15px 26px;min-height:48px;border:0;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;color:var(--blue2)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 12px 34px rgba(0,40,100,.14)}
+#calc{margin-top:-64px;position:relative}
+#calc h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--soft);margin:0 0 16px;font-size:14px}
+.mode{display:flex;background:#eef4fb;border-radius:14px;padding:4px;margin-bottom:18px}
+.mode button{flex:1;border:0;background:transparent;font:600 14px Poppins,sans-serif;color:var(--soft);padding:10px 6px;border-radius:10px;cursor:pointer;min-height:44px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--blue2);box-shadow:0 2px 6px rgba(0,40,100,.12)}
+label{display:block;font-weight:600;margin:0 0 4px}
+.row{margin-bottom:16px}
+.ctl{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--blue);height:44px}
+output{min-width:92px;text-align:right;font-weight:800;font-size:19px;color:var(--blue2);white-space:nowrap}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 16px Poppins,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+[hidden]{display:none!important}
+.result{text-align:center;border-top:2px dashed var(--line);margin-top:4px;padding-top:18px}
+.result small{color:var(--soft);font-weight:600}
+.big{font-size:clamp(50px,15vw,68px);font-weight:800;color:var(--blue2);line-height:1.02;margin:4px 0 12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:#f1f7ff;border-radius:14px;padding:10px 4px}
+.stat b{display:block;font-size:21px;white-space:nowrap}
+.stat span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block}
+.calcCta{margin-top:18px;text-align:center}
+.calcCta .btn{width:100%}
+.fine{color:var(--soft);font-size:12.5px;margin:10px 0 0;text-align:center}
+section{padding:46px 0 0}
+h2.t{font-size:clamp(24px,6vw,30px);line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.pillars{display:grid;gap:12px}
+.pillar{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--line)}
+.ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.pillar h3{margin:0 0 2px;font-size:17px}
+.pillar p{margin:0;color:var(--soft);font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:14px 16px;border:1px solid var(--line)}
+ol.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);font-weight:800;display:grid;place-items:center}
+ol.steps b{display:block}
+ol.steps span{color:var(--soft);font-size:15px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-weight:800;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:var(--soft)}
+.final{margin:46px 0 0;background:linear-gradient(160deg,#0077c8,#003b8e);color:#fff;border-radius:26px;padding:28px 20px;text-align:center}
+.final h2{margin:0 0 8px;font-size:clamp(24px,6.5vw,32px);line-height:1.12}
+.final p{margin:0 0 18px;opacity:.95}
+.final .btns{display:grid;gap:10px}
+.final small{display:block;margin-top:14px;opacity:.85;font-size:13px}
+footer{color:var(--soft);font-size:12.5px;text-align:center;padding:26px 0 40px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="#fff" d="M8 0C8 0 0 9 0 13a8 8 0 0 0 16 0C16 9 8 0 8 0z"/></svg>Tenerife Sin Garrafas</span>
+    <h1>¿Cuánto te cuestan las garrafas al año?</h1>
+    <p>Calcúlalo en 20 segundos. Y si quieres ver otra forma, te analizamos el agua de tu casa <strong>gratis y sin compromiso</strong>.</p>
+    <a class="btn" href="#calc">Calcular ahora ↓</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="card" id="calc" aria-label="Calculadora de garrafas" style="padding-top:22px">
+  <h2>Tu calculadora</h2>
+  <p class="sub">Elige cómo prefieres calcularlo.</p>
+  <div class="mode" role="group" aria-label="Forma de calcular">
+    <button type="button" data-mode="people" aria-pressed="true">Por personas en casa</button>
+    <button type="button" data-mode="units" aria-pressed="false">Ya sé cuántas compro</button>
+  </div>
+
+  <div id="byPeople">
+    <div class="row">
+      <label for="ppl">Personas en casa</label>
+      <div class="ctl"><input id="ppl" type="range" min="1" max="8" step="1" value="4"><output id="pplOut" for="ppl">4</output></div>
+    </div>
+    <div class="row">
+      <label for="lpd">Litros al día por persona (beber y cocinar)</label>
+      <div class="ctl"><input id="lpd" type="range" min="0.5" max="3" step="0.25" value="1.5"><output id="lpdOut" for="lpd">1,5 L</output></div>
+    </div>
+  </div>
+  <div id="byUnits" hidden>
+    <div class="row">
+      <label for="n">Garrafas que compras a la semana</label>
+      <div class="ctl"><input id="n" type="range" min="1" max="14" step="1" value="6"><output id="nOut" for="n">6</output></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <label id="sizeLbl">Tamaño de la garrafa</label>
+    <div class="seg" role="group" aria-labelledby="sizeLbl">
+      <button type="button" data-l="5" aria-pressed="false">5 L</button>
+      <button type="button" data-l="8" aria-pressed="true">8 L</button>
+      <button type="button" data-l="10" aria-pressed="false">10 L</button>
+    </div>
+  </div>
+  <div class="row">
+    <label for="p">Precio de cada garrafa</label>
+    <div class="ctl"><input id="p" type="range" min="0.5" max="4" step="0.05" value="1.2"><output id="pOut" for="p">1,20 €</output></div>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <small>Al año gastas en garrafas</small>
+    <div class="big" id="euros">–</div>
+    <div class="stats">
+      <div class="stat"><b id="units">–</b><span>garrafas al año</span></div>
+      <div class="stat"><b id="kg">–</b><span>kg que cargas</span></div>
+      <div class="stat"><b id="five">–</b><span>en 5 años</span></div>
+    </div>
+  </div>
+  <div class="calcCta">
+    <a class="btn" id="ctaCalc" href="https://ig.me/m/tenerifesingarrafas" target="_blank" rel="noopener">Quiero mi análisis gratis</a>
+    <p class="fine">Cálculo orientativo con los datos que eliges. No incluye viajes al súper ni el tiempo que dedicas.</p>
+  </div>
+</section>
+
+<section aria-labelledby="whyT">
+  <h2 class="t" id="whyT">No es solo dejar de cargar garrafas</h2>
+  <div class="pillars">
+    <div class="pillar"><div class="ico" style="background:#fff3c4" aria-hidden="true">🛒</div><div><h3>Comodidad y ahorro</h3><p>Agua purificada en tu propio grifo: sin cargar, sin acordarte de comprar y sin ese gasto fijo cada semana.</p></div></div>
+    <div class="pillar"><div class="ico" style="background:#dbeafe" aria-hidden="true">💧</div><div><h3>Consciencia en casa</h3><p>Saber qué agua usáis para beber, cocinar y ducharos. Lo vemos juntos con un análisis del agua de tu grifo.</p></div></div>
+    <div class="pillar"><div class="ico" style="background:#d1fae5" aria-hidden="true">🌿</div><div><h3>Menos plástico en la isla</h3><p>Cada garrafa que no compras es un envase menos camino del contenedor amarillo.</p></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="howT">
+  <h2 class="t" id="howT">Así es la visita</h2>
+  <ol class="steps">
+    <li><div><b>Nos escribes</b><span>Por mensaje en Instagram o Facebook, y elegimos un día que te venga bien.</span></div></li>
+    <li><div><b>Analizamos tu agua delante de ti</b><span>Unos 15 minutos, en tu cocina. Sin coste.</span></div></li>
+    <li><div><b>Lo pruebas en casa</b><span>El sistema de agua para beber y el filtro de ducha, durante unos días.</span></div></li>
+    <li><div><b>Decides tú</b><span>Sin compromiso y sin prisas. Si no te convence, no pasa nada.</span></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="faqT">
+  <h2 class="t" id="faqT">Dudas frecuentes</h2>
+  <details><summary>¿El análisis cuesta algo?</summary><p>No. El análisis y la prueba en casa son gratis y sin compromiso.</p></details>
+  <details><summary>¿El agua del grifo de Tenerife no es potable?</summary><p>Sí, es potable. Pero no es igual en todas las casas: cambian la cal, el cloro y el sabor según la zona. Por eso la medimos en la tuya.</p></details>
+  <details><summary>¿En qué zonas estáis?</summary><p>En toda la isla de Tenerife.</p></details>
+  <details><summary>¿Hay alguna ventaja si vivo en Canarias?</summary><p>Sí, los residentes en Canarias tienen una ventaja extra. Te la contamos en la visita.</p></details>
+  <details><summary>¿Necesito obra o mucho espacio?</summary><p>Lo vemos en tu cocina durante la visita y te decimos exactamente qué haría falta en tu caso.</p></details>
+</section>
+
+<div class="final">
+  <h2 id="finalH">Mira cómo es el agua de tu casa</h2>
+  <p>Escríbenos <strong>AGUA</strong> y te proponemos día para el análisis gratis.</p>
+  <div class="btns">
+    <a class="btn" href="https://ig.me/m/tenerifesingarrafas" target="_blank" rel="noopener">Escribir por Instagram</a>
+    <a class="btn alt" id="ctaFb" href="https://m.me/1586542014532044?text=AGUA" target="_blank" rel="noopener">Escribir por Facebook</a>
+  </div>
+  <small>Solo en Tenerife · Sin compromiso · Usamos tus datos solo para contactarte</small>
+</div>
+</main>
+<footer>Tenerife Sin Garrafas · @tenerifesingarrafas</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const fmt = (v, d = 0) => v.toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always'});
+  let mode = 'people', litres = 8;
+  const draw = () => {
+    const price = +$('p').value;
+    $('pOut').textContent = fmt(price, 2) + ' €';
+    $('pplOut').textContent = $('ppl').value;
+    $('lpdOut').textContent = fmt(+$('lpd').value, 2).replace(/,?0+$/, '') + ' L';
+    $('nOut').textContent = $('n').value;
+    const perYear = mode === 'people'
+      ? Math.ceil(+$('ppl').value * +$('lpd').value * 365 / litres)
+      : +$('n').value * 52;
+    const cost = perYear * price;
+    $('euros').textContent = fmt(cost) + ' €';
+    $('units').textContent = fmt(perYear);
+    $('kg').textContent = fmt(perYear * litres);
+    $('five').textContent = fmt(cost * 5) + ' €';
+    $('finalH').textContent = 'Son ' + fmt(perYear) + ' garrafas al año. Mira si hay otra forma';
+    $('ctaFb').href = 'https://m.me/1586542014532044?text=' + encodeURIComponent('AGUA. He calculado unas ' + fmt(perYear) + ' garrafas al año y quiero el análisis gratis.');
+  };
+  document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    mode = b.dataset.mode;
+    $('byPeople').hidden = mode !== 'people';
+    $('byUnits').hidden = mode !== 'units';
+    draw();
+  }));
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    litres = +b.dataset.l; draw();
+  }));
+  ['ppl', 'lpd', 'n', 'p'].forEach(id => $(id).addEventListener('input', draw));
+  draw();
+}
+</script>
+</body>
+</html>
